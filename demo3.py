@@ -1,11 +1,6 @@
 """
-app.py
+demo3.py
 ------
-Interactive Gradio demo built strictly on Chapter 5 content:
-  - forward pass through a tiny 2-layer network (Sec. 5.6.1, eq. 5.112-5.113)
-  - backward pass via hand-derived chain rule, with upstream-term reuse
-    (Sec. 5.6.1, eq. 5.115-5.118)
-  - gradient checking against finite differences (Sec. 5.3 remark)
 
 Move the sliders below to change the input (x1, x2), the target y, the
 random seed, or the number of hidden units -- the computation graph and
