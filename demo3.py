@@ -74,7 +74,7 @@ def build_figure(x1, x2, y_true, seed, n_hidden):
     ax0.set_ylim(-0.4, 1.15)
 
     # ------------------------------------------------------------
-    # Panel 2: gradient checking (Sec. 5.3 remark)
+    # Panel 2: gradient checking 
     # ------------------------------------------------------------
     ax1 = fig.add_subplot(gs[1])
     idx = np.arange(len(analytic_flat))
