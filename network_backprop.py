@@ -69,19 +69,12 @@ class TinyNetwork:
 
     # ------------------------------------------------------------------
     # Flatten / unflatten parameters -- used only for numerical gradient
-    # checking below (Section 5.3 remark).
     # ------------------------------------------------------------------
     def get_params(self):
         return [self.A0, self.b0, self.A1, self.b1]
 
-    def set_params(self, params):
-        self.A0, self.b0, self.A1, self.b1 = params
-
 
 # ----------------------------------------------------------------------
-# Section 5.3 Remark: Gradient checking via finite differences.
-# We perturb ONE scalar parameter at a time by +-h and compare the
-# numerical difference quotient (5.39) against our hand-derived
 # analytic gradient from backward().
 # ----------------------------------------------------------------------
 def numerical_gradient_check(net, x, y_true, h=1e-4):
@@ -117,7 +110,7 @@ def numerical_gradient_check(net, x, y_true, h=1e-4):
 
     numeric_flat = np.array(numeric_flat)
     num = np.linalg.norm(analytic_flat - numeric_flat)
-    den = np.linalg.norm(analytic_flat) + np.linalg.norm(numeric_flat)
+    den = np.linalg.norm(analytic_flat + numeric_flat)
     rel_error = num / den if den > 0 else 0.0
     return rel_error, analytic_flat, numeric_flat
 
@@ -125,7 +118,6 @@ def numerical_gradient_check(net, x, y_true, h=1e-4):
 # ----------------------------------------------------------------------
 # Toy dataset: XOR pattern (NOT linearly separable). Used only as
 # illustrative example inputs to inspect forward/backward computation --
-# NOT for training (training via gradient descent is Chapter 7 material).
 # ----------------------------------------------------------------------
 def xor_dataset():
     X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)

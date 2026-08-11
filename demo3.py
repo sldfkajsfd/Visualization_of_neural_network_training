@@ -1,11 +1,9 @@
 """
 demo3.py
 ------
-
 Move the sliders below to change the input (x1, x2), the target y, the
 random seed, or the number of hidden units -- the computation graph and
-the gradient-check chart update immediately. No training loop is used
-anywhere (that is Chapter 7 material).
+the gradient-check chart update immediately.
 """
 
 import numpy as np
@@ -13,7 +11,6 @@ import matplotlib.pyplot as plt
 import gradio as gr
 
 from network_backprop import TinyNetwork, numerical_gradient_check
-
 
 def build_figure(x1, x2, y_true, seed, n_hidden):
     net = TinyNetwork(n_hidden=int(n_hidden), seed=int(seed))
@@ -24,7 +21,7 @@ def build_figure(x1, x2, y_true, seed, n_hidden):
     rel_err, analytic_flat, numeric_flat = numerical_gradient_check(net, x, y_true)
 
     fig = plt.figure(figsize=(13, 5.5))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.5, 1])
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.5, 1]) ## gridspec(dividing the portion of each graph)
 
     # ------------------------------------------------------------
     # Panel 1: computation graph (forward=blue, backward=red)
